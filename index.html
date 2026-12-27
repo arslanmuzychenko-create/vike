@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Письмо для Вики 💌</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;user-select:none;-webkit-tap-highlight-color:transparent}
+body,html{width:100%;height:100%;overflow:hidden;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;background:#000}
+#cute-screen{width:100%;height:100%;display:flex;flex-direction:column;justify-content:center;align-items:center;background:linear-gradient(135deg,#ffe6ee 0%,#ffd1dc 100%);padding:20px;text-align:center}
+.card{background:rgba(255,255,255,.95);padding:32px 24px;border-radius:24px;box-shadow:0 12px 35px rgba(255,105,135,.25);max-width:340px;width:100%;animation:float 3s ease-in-out infinite}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+.envelope{font-size:54px;margin-bottom:12px}
+.cute-title{font-size:24px;font-weight:700;color:#d6336c;margin-bottom:8px}
+.cute-sub{font-size:15px;color:#7a495a;margin-bottom:24px;line-height:1.4}
+.open-btn{background:linear-gradient(45deg,#ff4d79,#ff758f);color:#fff;border:none;padding:14px 28px;font-size:16px;font-weight:600;border-radius:50px;cursor:pointer;box-shadow:0 6px 20px rgba(255,77,121,.4)}
+.open-btn:active{transform:scale(.96)}
+#eye-screen{display:none;position:fixed;inset:0;background:#000;color:#fff;font-family:'Courier New',monospace;overflow:hidden}
+.eye-box{position:absolute;display:flex;flex-direction:column;align-items:center;background:#000;padding:8px 14px;animation:shake .12s infinite}
+.eye-text{font-size:22px;font-weight:700;letter-spacing:2px;margin-top:4px;white-space:nowrap}
+@keyframes shake{0%{transform:translate(2px,1px)}50%{transform:translate(-2px,-2px)}100%{transform:translate(1px,-1px)}}
+#loading-screen{display:none;position:fixed;inset:0;background:#000;color:#fff;justify-content:center;align-items:center;gap:12px;font-family:Arial,sans-serif;font-size:18px}
+.spinner{width:26px;height:26px;border:3px solid rgba(255,255,255,.25);border-top-color:#fff;border-radius:50%;animation:spin .8s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+#hack-screen{display:none;position:fixed;inset:0;background:#000;color:#00ff41;font-family:'Courier New',monospace;font-size:12px;padding:12px;overflow:hidden;line-height:1.35}
+#mask-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.88);justify-content:center;align-items:center;flex-direction:column;z-index:20}
+.pixel-mask{font-family:monospace;font-size:12px;line-height:12px;color:#fff;white-space:pre;text-align:center;animation:glitch .18s infinite}
+@keyframes glitch{0%{transform:translate(0)}33%{transform:translate(-5px,2px)}66%{transform:translate(5px,-2px)}100%{transform:translate(0)}}
+#notfound-screen{display:none;position:fixed;inset:0;background:#000;color:#fff;justify-content:center;align-items:center;flex-direction:column;font-family:'Courier New',monospace;z-index:25}
+.big-404{font-size:84px;font-weight:700;letter-spacing:6px;animation:glitch .2s infinite}
+#ransom-screen{display:none;position:fixed;inset:0;background:#0000aa;color:#fff;font-family:'Courier New',monospace;padding:16px;flex-direction:column;justify-content:center;align-items:center;z-index:30}
+.ransom-header{background:#fff;color:#0000aa;font-weight:700;padding:4px 12px;font-size:16px;margin-bottom:14px;text-align:center}
+.ransom-text{font-size:13px;line-height:1.45;max-width:440px;text-align:justify;margin-bottom:16px}
+.ransom-prompt{font-size:14px;font-weight:700;margin-bottom:8px;color:#ffff55}
+.input-row{display:flex;gap:8px;width:100%;max-width:360px}
+#unlock-input{flex:1;background:#000055;border:2px solid #fff;color:#fff;font-family:'Courier New',monospace;font-size:16px;padding:8px 10px;outline:none}
+#unlock-btn{background:#ccc;color:#000;border:2px solid #fff;font-family:'Courier New',monospace;font-weight:700;padding:8px 14px;cursor:pointer}
+.ransom-footer{position:absolute;bottom:10px;left:14px;right:14px;display:flex;justify-content:space-between;font-size:11px;color:#aaa}
+#alert-modal{display:none;position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);background:#a00;color:#fff;border:3px solid #fff;padding:18px 20px;width:85%;max-width:330px;text-align:center;font-family:'Courier New',monospace;font-weight:700;font-size:14px;z-index:50;box-shadow:0 0 0 9999px rgba(0,0,0,.55)}
+#alert-close{margin-top:14px;background:#fff;color:#a00;border:none;padding:6px 18px;font-family:'Courier New',monospace;font-weight:700;cursor:pointer}
+</style>
+</head>
+<body>
+<audio id="prank-audio" src="sound.mp3" preload="auto"></audio>
+<div id="cute-screen"><div class="card"><div class="envelope">💌</div><div class="cute-title">Вика, это для тебя</div><div class="cute-sub">Я подготовил для тебя кое-что особенное и очень милое ✨</div><button class="open-btn" id="start-btn">Открыть письмо</button></div></div>
+<div id="eye-screen"></div>
+<div id="loading-screen"><div class="spinner"></div><span>Loading...</span></div>
+<div id="hack-screen"></div>
+<div id="mask-overlay"><div class="pixel-mask"> ████████ <br> ██ ██ <br>██ ██ ██ ██<br>██ ██ ██ ██<br>██ ████ ██<br> ██ ████ ██ <br> ████████ </div></div>
+<div id="notfound-screen"><div class="big-404">404</div><div style="font-size:20px;margin-top:8px">page not found</div></div>
+<div id="ransom-screen">
+<div class="ransom-header">Ваши файлы зашифрованы!</div>
+<div class="ransom-text">УПС! Вы подверглись масштабной хакерской атаке, и все имеющиеся на устройстве фото, переписки и файлы зашифрованы! Любые действия, связанные с попыткой обмануть систему или закрыть окно, приведут к безвозвратному удалению всех данных. У вас есть 48 часов, чтобы ввести ключ разблокировки.</div>
+<div class="ransom-prompt">Введите код разблокировки:</div>
+<div class="input-row" id="input-wrap"><input type="text" id="unlock-input" placeholder="Введи ключ..." autocomplete="off"><button id="unlock-btn">Ввод</button></div>
+<div class="ransom-footer"><span>Current Device: PHONE-VIKA</span><span>ID: 10-A212858E14175</span></div>
+</div>
+<div id="alert-modal"><div id="alert-msg"></div><button id="alert-close">OK</button></div>
+<script>
+const eyeSVG='<svg width="70" height="38" viewBox="0 0 100 55" fill="none" stroke="white" stroke-width="5"><path d="M5 27.5C20 5 80 5 95 27.5C80 50 20 50 5 27.5Z"/><circle cx="50" cy="27.5" r="13" fill="white"/><circle cx="50" cy="27.5" r="5" fill="black"/></svg>';
+function playSynth(){try{const c=new(window.AudioContext||window.webkitAudioContext)(),o=c.createOscillator(),g=c.createGain();o.type='sawtooth';o.frequency.setValueAtTime(110,c.currentTime);o.frequency.exponentialRampToValueAtTime(55,c.currentTime+.5);g.gain.setValueAtTime(.25,c.currentTime);g.gain.exponentialRampToValueAtTime(.01,c.currentTime+6);o.connect(g);g.connect(c.destination);o.start();o.stop(c.currentTime+6)}catch(e){}}
+document.getElementById('start-btn').addEventListener('click',function(){if(navigator.vibrate)navigator.vibrate([200,100,300]);const a=document.getElementById('prank-audio');a.play().catch(playSynth);a.onerror=playSynth;document.getElementById('cute-screen').style.display='none';const e=document.getElementById('eye-screen');e.style.display='block';[{top:'38%',left:'15%'},{top:'16%',left:'25%'},{top:'54%',left:'20%'},{top:'70%',left:'10%'},{top:'28%',left:'5%'}].forEach((p,i)=>{setTimeout(()=>{const b=document.createElement('div');b.className='eye-box';b.style.top=p.top;b.style.left=p.left;b.innerHTML=eyeSVG+'<div class="eye-text">ВАС ЗАМЕТИЛИ</div>';e.appendChild(b);if(navigator.vibrate)navigator.vibrate(90)},i*240)});setTimeout(()=>{e.style.display='none';document.getElementById('loading-screen').style.display='flex'},1400);setTimeout(()=>{document.getElementById('loading-screen').style.display='none';const h=document.getElementById('hack-screen');h.style.display='block';const l=["public static String AppPath = System.getProperty('user.dir');","Connecting to remote host 192.168.0.104...","Extracting photos, messages, contacts... [OK]","Encrypting local storage AES-256... 44%","Encrypting local storage AES-256... 89%","ACCESS DENIED. OVERRIDE PROTOCOL ACTIVE.","01001000 01000001 01000011 01001011 01000101 01000100"];let c=0;const iv=setInterval(()=>{const d=document.createElement('div');d.textContent=l[c%l.length]+" ["+Math.random().toString(16).substr(2,6).toUpperCase()+"]";h.appendChild(d);c++;if(c>55)clearInterval(iv)},90)},2300);setTimeout(()=>{document.getElementById('mask-overlay').style.display='flex';if(navigator.vibrate)navigator.vibrate([150,50,150,50,400])},5600);setTimeout(()=>{document.getElementById('mask-overlay').style.display='none';document.getElementById('hack-screen').style.display='none';document.getElementById('notfound-screen').style.display='flex'},7500);setTimeout(()=>{document.getElementById('notfound-screen').style.display='none';document.getElementById('ransom-screen').style.display='flex'},9500)});
+function showAlert(t){document.getElementById('alert-msg').textContent=t;document.getElementById('alert-modal').style.display='block';if(navigator.vibrate)navigator.vibrate(250)}
+document.getElementById('alert-close').addEventListener('click',()=>{document.getElementById('alert-modal').style.display='none'});
+document.getElementById('ransom-screen').addEventListener('click',e=>{if(e.target.id==='ransom-screen'||e.target.classList.contains('ransom-text'))showAlert("Замечена и остановлена попытка обмануть систему!")});
+document.getElementById('input-wrap').addEventListener('click',e=>e.stopPropagation());document.getElementById('unlock-btn').addEventListener('click',()=>{const v=document.getElementById('unlock-input').value.trim().toLowerCase();if(v==='люблю'||v==='love'){document.getElementById('ransom-screen').innerHTML='❤️Система разблокирована!Это была шутка, Вика 😊
+Все твои файлы на месте, а я тебя очень люблю!'}else{showAlert("Ошибка! Введённый код не совпадает с ключом разблокировки.")}});
+  </script>
+</body>
+</html>
